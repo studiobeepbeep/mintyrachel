@@ -220,12 +220,12 @@
     /* About Me */
     .about-layout {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1fr 1.1fr;
       gap: 3rem;
-      align-items: start;
+      align-items: center;
       margin-top: 1rem;
-      max-width: min(1100px, 96vw);
     }
+    #tab-about .page-wrap { width: min(1100px, 92vw); }
     .about-photo {
       position: relative;
       aspect-ratio: 3 / 4;
@@ -263,7 +263,7 @@
       object-fit: cover;
       object-position: center 20%;
     }
-    .about-text { display: flex; flex-direction: column; gap: 1.6rem; padding-top: 4rem; }
+    .about-text { display: flex; flex-direction: column; gap: 1.6rem; }
     .about-text h2 { font-size: clamp(2rem,4.5vw,3rem); font-weight: 700; font-style: italic; line-height: 1.05; }
     .about-bio {
       background: var(--panel); border-radius: 16px;
