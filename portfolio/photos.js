@@ -8,7 +8,7 @@ window.PORTFOLIO_PROJECTS = {
       1846
     ],
     "video": "images/portfolio/heart-vase/video.mp4",
-    "year": "2026",
+    "year": "2025",
     "about": "The heart holds the secret of the universe inside.",
     "photos": [],
     "posters": {
