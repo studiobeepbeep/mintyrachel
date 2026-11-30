@@ -21,6 +21,7 @@
   <meta name="twitter:image" content="https://mintyrachel.com/images/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/portfolio/grid.css" />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
@@ -1020,38 +1021,9 @@
   <!-- ══════════════════════ PORTFOLIO ══════════════════════ -->
   <section id="tab-portfolio" class="tab-panel hidden">
 
-    <div class="video-feed">
-
-      <div class="video-feed-item">
-        <video src="images/ceramics.mp4" muted playsinline loop></video>
-        <button class="feed-play-btn" aria-label="Pause">
-          <svg viewBox="0 0 10 12"><rect x="0" y="0" width="3.5" height="12"/><rect x="6.5" y="0" width="3.5" height="12"/></svg>
-        </button>
-      </div>
-
-      <div class="video-feed-item">
-        <img src="images/starmug.jpg" alt="Star mug" style="width:100%;display:block;max-height:80vh;object-fit:contain;"/>
-      </div>
-
-      <div class="video-feed-item">
-        <video src="images/snoopyFINAL.mp4" muted playsinline loop></video>
-        <button class="feed-play-btn" aria-label="Pause">
-          <svg viewBox="0 0 10 12"><rect x="0" y="0" width="3.5" height="12"/><rect x="6.5" y="0" width="3.5" height="12"/></svg>
-        </button>
-      </div>
-
-      <div class="video-feed-item">
-        <img src="images/flowerplate.jpg" alt="Plates" style="width:100%;display:block;max-height:80vh;object-fit:contain;"/>
-      </div>
-
-      <div class="video-feed-item">
-        <video src="images/brunson.mp4" muted playsinline loop></video>
-        <button class="feed-play-btn" aria-label="Pause">
-          <svg viewBox="0 0 10 12"><rect x="0" y="0" width="3.5" height="12"/><rect x="6.5" y="0" width="3.5" height="12"/></svg>
-        </button>
-      </div>
-
-    </div>
+    <!-- the portfolio grid (built by portfolio/grid.js from images/portfolio/) -->
+    <div id="pf-normal" class="page-wrap pfn"></div>
+    <p class="pfn-note">portfolio updates coming in the next week!</p>
 
     <div class="social-feed-wrap">
       <p class="social-tagline">As seen on social media (5M+ views)</p>
@@ -1373,6 +1345,8 @@
     })();
   </script>
 
+  <script src="/portfolio/photos.js"></script>
+  <script src="/portfolio/grid.js"></script>
   <script async src="https://www.instagram.com/embed.js"></script>
 
 </body>
