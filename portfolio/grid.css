@@ -39,6 +39,7 @@
   transition: background 0.3s ease;
 }
 .pfn-lb[hidden] { display: none; }
+.pfn-lb { will-change: transform; }   /* its own layer too, for the same reason */
 .pfn-lb.open { background: var(--panel); }
 .pfn-lb.no-info { grid-template-columns: fit-content(calc(100vw - 8rem)); }
 .pfn-lb-stage {
@@ -52,6 +53,10 @@
   max-width: 100%; max-height: calc(100vh - 6rem);
   transform-origin: 0 0;
   transition: transform 0.38s cubic-bezier(.2,.8,.2,1), box-shadow 0.38s ease, opacity 0.3s ease;
+  /* keep it on its own layer even when it's not moving: when the grow-in
+     ended, the browser merged it back into the page and, redrawing, showed
+     the grid underneath for a frame */
+  will-change: transform;
 }
 .pfn-lb.many .pfn-lb-frame img, .pfn-lb.many .pfn-lb-frame video { max-height: calc(100vh - 7.1rem - var(--thumb)); }
 .pfn-lb-frame video { background: transparent; }   /* no black flash before its first frame */
