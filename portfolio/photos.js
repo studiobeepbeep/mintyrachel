@@ -30,20 +30,19 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/sushi-pool/video.mp4": "images/portfolio/sushi-pool/video.poster.jpg"
     }
   },
-  "brunson": {
-    "cover": "images/portfolio/brunson/cover.jpg",
+  "brownstone": {
+    "cover": "images/portfolio/brownstone/cover.jpg",
     "coverSize": [
-      1036,
-      1506
+      1040,
+      1516
     ],
-    "video": "images/portfolio/brunson/video.mp4",
     "year": "2026",
-    "about": "Knicksmania 2026. <a href=\"https://www.instagram.com/p/DZXyb0BzkmC/\" target=\"_blank\" rel=\"noopener\">The Knicks love him too</a>!",
+    "about": "Inspired by the dappled sunlight dancing on the facade of Brooklyn brownstones on a beautiful summer day",
     "photos": [
-      "images/portfolio/brunson/photos/knicks-comment.png"
+      "images/portfolio/brownstone/photos/1.mp4"
     ],
     "posters": {
-      "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
+      "images/portfolio/brownstone/photos/1.mp4": "images/portfolio/brownstone/photos/1.poster.jpg"
     }
   },
   "oil-spill": {
@@ -64,6 +63,51 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/oil-spill/video.mp4": "images/portfolio/oil-spill/video.poster.jpg",
       "images/portfolio/oil-spill/photos/3.mp4": "images/portfolio/oil-spill/photos/3.poster.jpg"
     }
+  },
+  "brunson": {
+    "cover": "images/portfolio/brunson/cover.jpg",
+    "coverSize": [
+      1036,
+      1506
+    ],
+    "video": "images/portfolio/brunson/video.mp4",
+    "year": "2026",
+    "about": "Knicksmania 2026. <a href=\"https://www.instagram.com/p/DZXyb0BzkmC/\" target=\"_blank\" rel=\"noopener\">The Knicks love him too</a>!",
+    "photos": [
+      "images/portfolio/brunson/photos/knicks-comment.png"
+    ],
+    "posters": {
+      "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
+    }
+  },
+  "baker-week": {
+    "cover": "images/portfolio/baker-week/cover.jpg",
+    "coverSize": [
+      1200,
+      1854
+    ],
+    "title": "Baker Week, the magazine",
+    "year": "2024",
+    "about": "Café Figma is a longstanding tradition at Figma where Figmates host a café for others at the company, complete with homemade baked goods and hand-pulled espresso.</p><p>During this year’s Maker Week, our annual hackathon week, we hosted the 5th Figma Café in Figma’s NY Hub. We received over 24+ different baked goods and to commemorate the special tradition, we created a cookbook entirely in Figma of all the different recipes. We hope you’re just as inspired to make something as we were!</p><p>I was the editor-in-chief and designer of Baker Week, the magazine. <a href=\"https://www.figma.com/community/file/1423838129855847479/baker-week-inside-cafe-figma\" target=\"_blank\" rel=\"noopener\">Check it out!</a>",
+    "photos": [
+      "images/portfolio/baker-week/photos/1.jpg",
+      "images/portfolio/baker-week/photos/2.jpg",
+      "images/portfolio/baker-week/photos/3.jpg",
+      "images/portfolio/baker-week/photos/4.jpg",
+      "images/portfolio/baker-week/photos/5.jpg",
+      "images/portfolio/baker-week/photos/6.jpg",
+      "images/portfolio/baker-week/photos/7.jpg",
+      "images/portfolio/baker-week/photos/8.jpg",
+      "images/portfolio/baker-week/photos/9.jpg",
+      "images/portfolio/baker-week/photos/10.jpg",
+      "images/portfolio/baker-week/photos/11.jpg",
+      "images/portfolio/baker-week/photos/12.jpg",
+      "images/portfolio/baker-week/photos/13.jpg",
+      "images/portfolio/baker-week/photos/14.jpg",
+      "images/portfolio/baker-week/photos/15.jpg",
+      "images/portfolio/baker-week/photos/16.jpg",
+      "images/portfolio/baker-week/photos/17.jpg"
+    ]
   },
   "star-mug": {
     "cover": "images/portfolio/star-mug/cover.jpg",

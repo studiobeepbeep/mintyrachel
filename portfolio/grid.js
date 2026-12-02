@@ -30,8 +30,8 @@
   })).filter(p => p.cover);
 
   // ── the grid ──────────────────────────────────────────────────
-  // Covers go in order, each into whichever column is shortest so far, so it
-  // reads left to right, row by row, while keeping the staggered heights.
+  // Covers go in order, left to right, row by row, keeping their own heights
+  // (so the columns are staggered).
   const grid = el('div', 'pfn-grid', root);
   const tiles = projects.map(p => {
     const b = el('button', 'pfn-photo');
@@ -51,8 +51,10 @@
     cols = n;
     grid.innerHTML = '';
     const columns = Array.from({ length: n }, () => ({ el: el('div', 'pfn-col', grid), h: 0 }));
-    tiles.forEach(t => {
-      const c = columns.reduce((a, b) => (b.h < a.h - 0.01 ? b : a));   // shortest; leftmost on a tie
+    // strictly left to right, so the grid reads in projects.md's order (filling
+    // the shortest column instead could put a later project before an earlier one)
+    tiles.forEach((t, i) => {
+      const c = columns[i % n];
       c.el.appendChild(t.b);
       c.h += t.ratio;
     });
@@ -132,10 +134,12 @@
     const ticket = ++showing;
     const src = abs(slides[at]), vid = isVideo(src);
     [...thumbs.children].forEach((t, j) => t.classList.toggle('on', j === at));
-    if (!vid && lbImg.src !== src) {
-      // load the photo fully before swapping it in, so it never flashes blank
+    // load the photo (or the video's poster, its first frame) fully before
+    // swapping it in, so it never flashes blank
+    const still = vid ? posters[slides[at]] && abs(posters[slides[at]]) : lbImg.src !== src && src;
+    if (still) {
       const next = new Image();
-      next.src = src;
+      next.src = still;
       await next.decode().catch(() => {});
       if (ticket !== showing) return;
     }
@@ -180,11 +184,17 @@
     fillInfo(p);
     // start downloading the video now, so it's ready by the time it's clicked
     const video = slides.find(isVideo);
-    if (video) { lbVid.preload = 'auto'; lbVid.poster = posters[video] ? abs(posters[video]) : ''; lbVid.src = abs(video); }
+    if (video) {
+      lbVid.preload = 'auto'; lbVid.poster = posters[video] ? abs(posters[video]) : ''; lbVid.src = abs(video);
+      if (posters[video]) new Image().src = abs(posters[video]);   // and its poster
+    }
     await lbImg.decode().catch(() => {});
     lb.hidden = false;
     lb.scrollTop = info.scrollTop = 0;
     lbImg.style.transition = 'none';
+    // closing on the cover leaves it shrunk to its old grid spot: clear that
+    // first, or the measurement below is off and the cover jumps on open
+    lbImg.style.transform = '';
     lbImg.style.transform = flipFrom(img, lbImg);
     img.style.visibility = 'hidden';
     // hiding the page's scrollbar mustn't shift the page underneath
@@ -205,7 +215,12 @@
     lbVid.pause();
     // only the cover has the grid spot's shape: anything else just fades
     if (at === 0) lbImg.style.transform = flipFrom(img, lbImg);
-    else frame.style.opacity = '0';
+    else {
+      frame.style.opacity = '0';
+      // nothing flies back into the grid spot, so show the cover there now
+      // (it's there as the pink fades), not after: that left a blank flash
+      img.style.visibility = '';
+    }
     const done = () => {
       lb.hidden = true; lb.classList.remove('closing');
       frame.style.opacity = '';
