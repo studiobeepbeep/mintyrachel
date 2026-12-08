@@ -80,6 +80,31 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
     }
   },
+  "soft-solder": {
+    "cover": "images/portfolio/soft-solder/cover.jpg",
+    "coverSize": [
+      1080,
+      1440
+    ],
+    "video": "images/portfolio/soft-solder/video.mp4",
+    "year": "2026",
+    "about": "Ceramic cups with luster. Inspired by soft soldering. I adore the idea of taking something utilitarian and using it simply for beauty.",
+    "photos": [
+      "images/portfolio/soft-solder/photos/1.mp4",
+      "images/portfolio/soft-solder/photos/2.mp4",
+      "images/portfolio/soft-solder/photos/3.mp4",
+      "images/portfolio/soft-solder/photos/4.mp4",
+      "images/portfolio/soft-solder/photos/5.mp4"
+    ],
+    "posters": {
+      "images/portfolio/soft-solder/video.mp4": "images/portfolio/soft-solder/video.poster.jpg",
+      "images/portfolio/soft-solder/photos/1.mp4": "images/portfolio/soft-solder/photos/1.poster.jpg",
+      "images/portfolio/soft-solder/photos/2.mp4": "images/portfolio/soft-solder/photos/2.poster.jpg",
+      "images/portfolio/soft-solder/photos/3.mp4": "images/portfolio/soft-solder/photos/3.poster.jpg",
+      "images/portfolio/soft-solder/photos/4.mp4": "images/portfolio/soft-solder/photos/4.poster.jpg",
+      "images/portfolio/soft-solder/photos/5.mp4": "images/portfolio/soft-solder/photos/5.poster.jpg"
+    }
+  },
   "baker-week": {
     "cover": "images/portfolio/baker-week/cover.jpg",
     "coverSize": [
