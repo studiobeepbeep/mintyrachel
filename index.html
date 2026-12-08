@@ -454,7 +454,9 @@
     }
     .tiktok-iframe {
       width: 100%;
-      height: 750px;
+      aspect-ratio: 9 / 16;   /* as tall as the video, however wide the column */
+      max-width: 325px;       /* TikTok's player never gets wider than this */
+      margin: 0 auto;
       border: none;
       display: block;
     }
@@ -1046,6 +1048,13 @@
           <iframe class="tiktok-iframe"
             src="https://www.tiktok.com/embed/v2/7579724501114572046"
             allowfullscreen allow="encrypted-media"></iframe>
+        </div>
+
+        <div class="social-feed-item">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DX2j6w5suM2/"
+            data-instgrm-version="14">
+          </blockquote>
         </div>
 
       </div>
