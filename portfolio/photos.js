@@ -143,7 +143,9 @@ window.PORTFOLIO_PROJECTS = {
     "title": "Star Mugs",
     "year": "2025",
     "about": "They're my favorite mugs, so I put a star on them!",
-    "photos": []
+    "photos": [
+      "images/portfolio/star-mug/photos/1.jpg"
+    ]
   },
   "flower-plates": {
     "cover": "images/portfolio/flower-plates/cover.jpg",
