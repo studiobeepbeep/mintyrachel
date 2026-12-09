@@ -1,18 +1,41 @@
 // Made by tools/portfolio_photos.py from images/portfolio/ and its projects.md.
 // Don't edit by hand: change those and run the script again.
 window.PORTFOLIO_PROJECTS = {
-  "heart-vase": {
-    "cover": "images/portfolio/heart-vase/cover.jpg",
+  "ceramic-girl": {
+    "background": "images/portfolio/ceramic-girl/background.jpg",
+    "cover": "images/portfolio/ceramic-girl/cover.jpg",
     "coverSize": [
-      1388,
-      1846
+      1500,
+      2000
     ],
-    "video": "images/portfolio/heart-vase/video.mp4",
-    "year": "2025",
-    "about": "The heart holds the secret of the universe inside.",
-    "photos": [],
+    "model": "images/portfolio/ceramic-girl/model.glb",
+    "year": "2026",
+    "about": "Soda-fired stoneware. This girl was born at <a href=\"https://www.haystack-mtn.org/\" target=\"_blank\" rel=\"noopener\">Haystack Mountain School of Crafts</a>! She captures my joy of being outdoors!",
+    "photos": []
+  },
+  "soft-solder": {
+    "cover": "images/portfolio/soft-solder/cover.jpg",
+    "coverSize": [
+      1080,
+      1440
+    ],
+    "video": "images/portfolio/soft-solder/video.mp4",
+    "year": "2026",
+    "about": "Ceramic cups with luster. Inspired by the aesthetics of soft soldering. I adore the idea of taking something utilitarian and using it simply for beauty.",
+    "photos": [
+      "images/portfolio/soft-solder/photos/1.mp4",
+      "images/portfolio/soft-solder/photos/2.mp4",
+      "images/portfolio/soft-solder/photos/3.mp4",
+      "images/portfolio/soft-solder/photos/4.mp4",
+      "images/portfolio/soft-solder/photos/5.mp4"
+    ],
     "posters": {
-      "images/portfolio/heart-vase/video.mp4": "images/portfolio/heart-vase/video.poster.jpg"
+      "images/portfolio/soft-solder/video.mp4": "images/portfolio/soft-solder/video.poster.jpg",
+      "images/portfolio/soft-solder/photos/1.mp4": "images/portfolio/soft-solder/photos/1.poster.jpg",
+      "images/portfolio/soft-solder/photos/2.mp4": "images/portfolio/soft-solder/photos/2.poster.jpg",
+      "images/portfolio/soft-solder/photos/3.mp4": "images/portfolio/soft-solder/photos/3.poster.jpg",
+      "images/portfolio/soft-solder/photos/4.mp4": "images/portfolio/soft-solder/photos/4.poster.jpg",
+      "images/portfolio/soft-solder/photos/5.mp4": "images/portfolio/soft-solder/photos/5.poster.jpg"
     }
   },
   "sushi-pool": {
@@ -45,6 +68,22 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/brownstone/photos/1.mp4": "images/portfolio/brownstone/photos/1.poster.jpg"
     }
   },
+  "brunson": {
+    "cover": "images/portfolio/brunson/cover.jpg",
+    "coverSize": [
+      1036,
+      1506
+    ],
+    "video": "images/portfolio/brunson/video.mp4",
+    "year": "2026",
+    "about": "Knicksmania 2026. <a href=\"https://www.instagram.com/p/DZXyb0BzkmC/\" target=\"_blank\" rel=\"noopener\">The Knicks love him too</a>!",
+    "photos": [
+      "images/portfolio/brunson/photos/knicks-comment.png"
+    ],
+    "posters": {
+      "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
+    }
+  },
   "oil-spill": {
     "cover": "images/portfolio/oil-spill/cover.jpg",
     "coverSize": [
@@ -64,45 +103,18 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/oil-spill/photos/3.mp4": "images/portfolio/oil-spill/photos/3.poster.jpg"
     }
   },
-  "brunson": {
-    "cover": "images/portfolio/brunson/cover.jpg",
+  "heart-vase": {
+    "cover": "images/portfolio/heart-vase/cover.jpg",
     "coverSize": [
-      1036,
-      1506
+      1388,
+      1846
     ],
-    "video": "images/portfolio/brunson/video.mp4",
-    "year": "2026",
-    "about": "Knicksmania 2026. <a href=\"https://www.instagram.com/p/DZXyb0BzkmC/\" target=\"_blank\" rel=\"noopener\">The Knicks love him too</a>!",
-    "photos": [
-      "images/portfolio/brunson/photos/knicks-comment.png"
-    ],
+    "video": "images/portfolio/heart-vase/video.mp4",
+    "year": "2025",
+    "about": "The heart holds the secret of the universe inside.",
+    "photos": [],
     "posters": {
-      "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
-    }
-  },
-  "soft-solder": {
-    "cover": "images/portfolio/soft-solder/cover.jpg",
-    "coverSize": [
-      1080,
-      1440
-    ],
-    "video": "images/portfolio/soft-solder/video.mp4",
-    "year": "2026",
-    "about": "Ceramic cups with luster. Inspired by soft soldering. I adore the idea of taking something utilitarian and using it simply for beauty.",
-    "photos": [
-      "images/portfolio/soft-solder/photos/1.mp4",
-      "images/portfolio/soft-solder/photos/2.mp4",
-      "images/portfolio/soft-solder/photos/3.mp4",
-      "images/portfolio/soft-solder/photos/4.mp4",
-      "images/portfolio/soft-solder/photos/5.mp4"
-    ],
-    "posters": {
-      "images/portfolio/soft-solder/video.mp4": "images/portfolio/soft-solder/video.poster.jpg",
-      "images/portfolio/soft-solder/photos/1.mp4": "images/portfolio/soft-solder/photos/1.poster.jpg",
-      "images/portfolio/soft-solder/photos/2.mp4": "images/portfolio/soft-solder/photos/2.poster.jpg",
-      "images/portfolio/soft-solder/photos/3.mp4": "images/portfolio/soft-solder/photos/3.poster.jpg",
-      "images/portfolio/soft-solder/photos/4.mp4": "images/portfolio/soft-solder/photos/4.poster.jpg",
-      "images/portfolio/soft-solder/photos/5.mp4": "images/portfolio/soft-solder/photos/5.poster.jpg"
+      "images/portfolio/heart-vase/video.mp4": "images/portfolio/heart-vase/video.poster.jpg"
     }
   },
   "baker-week": {

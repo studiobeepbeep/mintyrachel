@@ -63,6 +63,31 @@
 .pfn-lb-frame [hidden] { display: none; }
 .pfn-lb.open .pfn-lb-frame img, .pfn-lb.open .pfn-lb-frame video { box-shadow: 0 20px 50px rgba(92,36,56,0.18); }
 
+/* a 3D scan: sits exactly over the cover, and fades in once it's loaded */
+.pfn-lb-model {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  background: transparent; --poster-color: transparent;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.pfn-lb-model:focus, .pfn-lb-model:focus-visible { outline: none; }
+.pfn-lb-frame.model-on .pfn-lb-model { opacity: 1; pointer-events: auto; }
+.pfn-lb-frame.model-on img { opacity: 0; box-shadow: none; }
+.pfn-lb.closing .pfn-lb-model { transition: none; }
+/* its background photo, behind it, exactly where the cover was */
+.pfn-lb-modelbg {
+  position: absolute; inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0; pointer-events: none;
+}
+/* it's the same photo as under the cover, so it appears at once (fading it
+   while the cover fades out would let the pink show through for a moment) */
+.pfn-lb-frame.model-on .pfn-lb-modelbg { opacity: 1; }
+/* and closing, the cover is back at once too, before shrinking into the grid */
+.pfn-lb.has-model.closing .pfn-lb-frame img { transition: transform 0.38s cubic-bezier(.2,.8,.2,1); }
+/* its cover is the same pink as the page, so no drop shadow: it'd outline a box */
+.pfn-lb.has-model.open .pfn-lb-frame img { box-shadow: none; }
+
 /* the project's other photos, small, under the big one */
 .pfn-lb-strip { display: none; align-items: center; gap: 0.6rem; max-width: 100%; }
 .pfn-lb.many .pfn-lb-strip { display: flex; }
@@ -113,6 +138,7 @@
 .pfn-lb-about p + p { margin-top: 0.8rem; }
 .pfn-lb-about a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .pfn-lb-about a:hover { opacity: 0.7; }
+.pfn-lb-hint { margin-top: 2.2rem; font-size: 0.85rem; font-style: italic; color: var(--mid); }   /* under a 3D scan's text */
 .pfn-lb-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; margin-top: 1.3rem; }
 .pfn-lb-links a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
 .pfn-lb-links a:hover { opacity: 0.7; }

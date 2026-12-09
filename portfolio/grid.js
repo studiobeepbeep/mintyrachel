@@ -25,6 +25,8 @@
   const projects = Object.entries(FOLDERS).map(([id, f]) => ({
     id, title: f.title || '', year: f.year, medium: f.medium,
     about: f.about, links: f.links, cover: f.cover, posters: f.posters || {}, size: f.coverSize,
+    model: f.model,   // a 3D scan (model.glb): takes the cover's place once open
+    background: f.background,   // a photo behind the model (the cover is the model over it)
     // the cover first, then the video, then the photos/ folder in order
     slides: [f.cover, f.video, ...(f.photos || [])].filter(Boolean),
   })).filter(p => p.cover);
@@ -41,6 +43,10 @@
     img.src = abs(p.cover); img.alt = p.title; img.loading = 'lazy'; img.draggable = false;
     if (p.size) { img.width = p.size[0]; img.height = p.size[1]; }   // holds its space before it loads
     b.addEventListener('click', () => open(img, p));
+    // a 3D scan starts loading when the pointer reaches its cover, so it's
+    // ready (or nearly) by the time the project has opened
+    if (p.model) ['pointerenter', 'touchstart', 'focus'].forEach(ev =>
+      b.addEventListener(ev, () => loadModel(p), { once: true, passive: true }));
     return { b, ratio: p.size ? p.size[1] / p.size[0] : 1.3 };
   });
   let cols = 0;
@@ -93,12 +99,64 @@
 
   let from = null, slides = [], posters = {}, at = 0;
 
+  // ── a 3D scan, for projects with a model.glb ──
+  // Once the cover has grown in and the model has loaded, the model fades in
+  // over the cover (same spot, same size) and can be dragged around. The
+  // viewer (Google's <model-viewer>) is only fetched the first time it's needed.
+  const MODEL_VIEWER = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+  const START_ORBIT = '20deg 78deg auto';   // the angle the cover was rendered from
+  let mv = null, modelSrc = null, grown = false;
+  // behind the model: its background photo, if it has one. The cover is the
+  // model over this same photo, so the swap from cover to model is seamless.
+  const bgBox = el('div', 'pfn-lb-modelbg', frame);
+  let bgSrc = null, bgReady = true;
+  function loadBackground(src) {
+    if (src === bgSrc) return;
+    bgSrc = src; bgBox.style.backgroundImage = '';
+    if (!src) { bgReady = true; return; }
+    bgReady = false;
+    const im = new Image();
+    im.onload = () => { if (bgSrc !== src) return; bgBox.style.backgroundImage = `url("${src}")`; bgReady = true; showModel(); };
+    im.src = src;
+  }
+  function modelViewer() {
+    if (mv) return mv;
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = MODEL_VIEWER;
+    document.head.appendChild(s);
+    mv = el('model-viewer', 'pfn-lb-model', frame);
+    Object.entries({
+      'camera-controls': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none',
+      // turns slowly on its own whenever it isn't being dragged
+      'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '-18deg',   // negative: turns to her right
+      'camera-orbit': START_ORBIT, 'field-of-view': '30deg',
+      'shadow-intensity': '0', 'tone-mapping': 'none', loading: 'eager',   // no shadow under it
+    }).forEach(([k, v]) => mv.setAttribute(k, v));
+    mv.addEventListener('load', showModel);
+    return mv;
+  }
+  function showModel() {
+    // only once it's loaded, the cover has finished growing in, and the cover's still the one showing
+    // (and its background photo, if any, so nothing flashes pink)
+    if (from && grown && at === 0 && bgReady && mv && mv.loaded && mv.getAttribute('src') === modelSrc) frame.classList.add('model-on');
+  }
+  // start fetching a model (and the viewer) ahead of time. Set as an
+  // attribute: setting .src before the viewer's script has run would leave a
+  // plain property behind that the viewer never sees, so nothing would load.
+  function loadModel(p) {
+    const v = modelViewer(), src = abs(p.model);
+    if (v.getAttribute('src') !== src) v.setAttribute('src', src);
+    loadBackground(p.background ? abs(p.background) : null);
+  }
+
   function fillInfo(p) {
     info.innerHTML = '';
     if (p.year) el('p', 'pfn-lb-year', info).textContent = p.year;
     if (p.title) el('h2', 'pfn-lb-title', info).textContent = p.title;
     if (p.medium) el('p', 'pfn-lb-medium', info).textContent = p.medium;
     if (p.about) el('div', 'pfn-lb-about', info).innerHTML = `<p>${p.about}</p>`;
+    if (p.model) el('p', 'pfn-lb-hint', info).textContent = 'rotate me!';   // a 3D scan can be dragged around
     if (p.links && p.links.length) {
       const links = el('div', 'pfn-lb-links', info);
       p.links.forEach(([label, href]) => {
@@ -134,6 +192,7 @@
     const ticket = ++showing;
     const src = abs(slides[at]), vid = isVideo(src);
     [...thumbs.children].forEach((t, j) => t.classList.toggle('on', j === at));
+    if (at !== 0) frame.classList.remove('model-on'); else showModel();
     // load the photo (or the video's poster, its first frame) fully before
     // swapping it in, so it never flashes blank
     const still = vid ? posters[slides[at]] && abs(posters[slides[at]]) : lbImg.src !== src && src;
@@ -177,6 +236,12 @@
     if (from) return;
     from = img;
     slides = p.slides; posters = p.posters;
+    grown = false; modelSrc = p.model ? abs(p.model) : null;
+    lb.classList.toggle('has-model', !!modelSrc);   // a 3D scan's cover gets no drop shadow
+    if (modelSrc) {
+      loadModel(p);
+      setTimeout(() => { grown = true; showModel(); }, reduceMotion ? 0 : 400);
+    }
     lbImg.alt = p.title;
     lbImg.src = abs(slides[0]);
     fillStrip(p.title);
@@ -213,6 +278,9 @@
     lb.classList.remove('open');
     lb.classList.add('closing');
     lbVid.pause();
+    // the cover takes the model's place again, straight away, to shrink back
+    frame.classList.remove('model-on');
+    modelSrc = null;
     // only the cover has the grid spot's shape: anything else just fades
     if (at === 0) lbImg.style.transform = flipFrom(img, lbImg);
     else {
@@ -227,6 +295,7 @@
       lbVid.removeAttribute('src'); lbVid.preload = 'none'; lbVid.load();   // stop downloading it
       lbVid.style.width = lbVid.style.height = '';
       img.style.visibility = '';
+      if (mv && customElements.get('model-viewer')) { mv.cameraOrbit = START_ORBIT; mv.jumpCameraToGoal(); }   // facing front next time
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
       from = null;
@@ -245,7 +314,7 @@
   });
   // swipe sideways on the photo to step through on touch screens
   let swipe = null;
-  frame.addEventListener('touchstart', e => { swipe = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  frame.addEventListener('touchstart', e => { if (frame.classList.contains('model-on') && e.target === mv) return; swipe = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   frame.addEventListener('touchend', e => {
     if (!swipe) return;
     const dx = e.changedTouches[0].clientX - swipe[0], dy = e.changedTouches[0].clientY - swipe[1];
