@@ -96,6 +96,12 @@
   back.setAttribute('aria-label', 'scroll back'); back.innerHTML = '<span aria-hidden="true">‹</span>';
   fwd.setAttribute('aria-label', 'scroll forward'); fwd.innerHTML = '<span aria-hidden="true">›</span>';
   const info = el('div', 'pfn-lb-info', lb);
+  // phones only (grid.css): a close button in the top right corner. It sits
+  // outside the opened view, so it stays put while that scrolls.
+  const closer = el('button', 'pfn-lb-close', document.body);
+  closer.type = 'button'; closer.hidden = true;
+  closer.setAttribute('aria-label', 'close'); closer.innerHTML = '<span aria-hidden="true">×</span>';
+  closer.addEventListener('click', () => shut());
 
   let from = null, slides = [], posters = {}, at = 0;
 
@@ -270,6 +276,7 @@
     lbImg.style.transition = '';
     lbImg.style.transform = '';
     lb.classList.add('open');
+    closer.hidden = false;
   }
 
   function shut() {
@@ -277,6 +284,7 @@
     if (!img || lb.classList.contains('closing')) return;
     lb.classList.remove('open');
     lb.classList.add('closing');
+    closer.hidden = true;
     lbVid.pause();
     // the cover takes the model's place again, straight away, to shrink back
     frame.classList.remove('model-on');

@@ -71,6 +71,7 @@
   transition: opacity 0.35s ease;
 }
 .pfn-lb-model:focus, .pfn-lb-model:focus-visible { outline: none; }
+.pfn-lb-model::part(default-progress-bar) { display: none; }   /* the viewer's own loading bar */
 .pfn-lb-frame.model-on .pfn-lb-model { opacity: 1; pointer-events: auto; }
 .pfn-lb-frame.model-on img { opacity: 0; box-shadow: none; }
 .pfn-lb.closing .pfn-lb-model { transition: none; }
@@ -150,12 +151,29 @@
   .pfn-lb, .pfn-lb.no-info {
     --thumb: 52px;
     grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start;
-    gap: 2.2rem; padding: 2rem 1.2rem 3rem;
+    /* each part keeps its full height (they were squeezed to fit the screen,
+       overlapping each other); the whole thing scrolls instead */
+    grid-auto-rows: max-content;
+    gap: 2.2rem; padding: 3.4rem 1.2rem 3rem;   /* room at the top for the close button */
     overflow-y: auto; overflow-x: hidden;
   }
-  .pfn-lb-stage { height: auto; }
+  .pfn-lb-stage { height: auto; min-height: auto; }
   .pfn-lb-stage, .pfn-lb-frame { width: 100%; }
   .pfn-lb-frame img, .pfn-lb-frame video,
   .pfn-lb.many .pfn-lb-frame img, .pfn-lb.many .pfn-lb-frame video { max-height: 66vh; margin: 0 auto; }
   .pfn-lb-info { max-height: none; overflow: visible; }
+  .pfn-lb-close:not([hidden]) { display: grid; }
 }
+/* phones only: a close button, top right (on bigger screens, Escape or a
+   click outside closes it) */
+.pfn-lb-close {
+  display: none; place-items: center;
+  position: fixed; z-index: 401;
+  top: calc(env(safe-area-inset-top, 0px) + 0.5rem); right: 0.6rem;
+  width: 2.6rem; height: 2.6rem; padding: 0;
+  font: inherit; font-size: 2rem; line-height: 1; color: var(--dark);
+  background: none; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pfn-lb-close:focus { outline: none; }
+.pfn-lb-close span { margin-top: -0.1em; }
