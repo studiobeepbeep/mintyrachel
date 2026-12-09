@@ -10,7 +10,7 @@ window.PORTFOLIO_PROJECTS = {
     ],
     "model": "images/portfolio/ceramic-girl/model.glb",
     "year": "2026",
-    "about": "Soda-fired stoneware, 3D scanned. This girl was born at <a href=\"https://www.haystack-mtn.org/\" target=\"_blank\" rel=\"noopener\">Haystack Mountain School of Crafts</a>! She captures my joy of being outdoors!",
+    "about": "Soda-fired stoneware, 3D scanned. This girl was born at <a href=\"https://www.haystack-mtn.org/\" target=\"_blank\" rel=\"noopener\">Haystack Mountain School of Crafts</a>. She captures my joy of being outdoors!",
     "photos": []
   },
   "soft-solder": {
