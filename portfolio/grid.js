@@ -110,7 +110,9 @@
   // over the cover (same spot, same size) and can be dragged around. The
   // viewer (Google's <model-viewer>) is only fetched the first time it's needed.
   const MODEL_VIEWER = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
-  const START_ORBIT = '20deg 78deg auto';   // the angle the cover was rendered from
+  // the camera her cover was rendered with (angle, height and distance), so
+  // the model lands exactly on top of the cover when it takes over
+  const START_ORBIT = '20deg 78deg 0.726m', START_TARGET = '0m 0.1023m 0m';
   let mv = null, modelSrc = null, grown = false;
   // behind the model: its background photo, if it has one. The cover is the
   // model over this same photo, so the swap from cover to model is seamless.
@@ -136,7 +138,10 @@
       'interaction-prompt': 'none',
       // turns slowly on its own whenever it isn't being dragged
       'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '-18deg',   // negative: turns to her right
-      'camera-orbit': START_ORBIT, 'field-of-view': '30deg',
+      // 25.77deg is what the viewer turns into the cover's 30deg in her 3:4 frame
+      // (it widens the angle for tall frames)
+      'camera-orbit': START_ORBIT, 'camera-target': START_TARGET, 'field-of-view': '25.77deg', 'min-field-of-view': '10deg',
+      'min-camera-orbit': 'auto auto 0.3m', 'max-camera-orbit': 'auto auto 1.5m',   // how far you can zoom
       'shadow-intensity': '0', 'tone-mapping': 'none', loading: 'eager',   // no shadow under it
     }).forEach(([k, v]) => mv.setAttribute(k, v));
     mv.addEventListener('load', showModel);
@@ -145,8 +150,21 @@
   function showModel() {
     // only once it's loaded, the cover has finished growing in, and the cover's still the one showing
     // (and its background photo, if any, so nothing flashes pink)
-    if (from && grown && at === 0 && bgReady && mv && mv.loaded && mv.getAttribute('src') === modelSrc) frame.classList.add('model-on');
+    if (!(from && grown && at === 0 && bgReady && mv && mv.loaded && mv.getAttribute('src') === modelSrc)) return;
+    if (frame.classList.contains('model-on')) return;
+    // it may have been turning while it loaded out of sight: start it facing
+    // the way the cover does
+    mv.resetTurntableRotation(0);
+    mv.cameraOrbit = START_ORBIT; mv.jumpCameraToGoal();
+    // the model fades in over the cover; only once it's fully in does its
+    // background photo take the cover's place (doing that sooner left a
+    // moment with neither the cover's girl nor the model showing)
+    frame.classList.add('model-on');
+    const ticket = ++modelTicket;
+    setTimeout(() => { if (ticket === modelTicket && frame.classList.contains('model-on')) frame.classList.add('model-set'); }, 380);
   }
+  let modelTicket = 0;
+  function hideModel() { modelTicket++; frame.classList.remove('model-on', 'model-set'); }
   // start fetching a model (and the viewer) ahead of time. Set as an
   // attribute: setting .src before the viewer's script has run would leave a
   // plain property behind that the viewer never sees, so nothing would load.
@@ -198,7 +216,7 @@
     const ticket = ++showing;
     const src = abs(slides[at]), vid = isVideo(src);
     [...thumbs.children].forEach((t, j) => t.classList.toggle('on', j === at));
-    if (at !== 0) frame.classList.remove('model-on'); else showModel();
+    if (at !== 0) hideModel(); else showModel();
     // load the photo (or the video's poster, its first frame) fully before
     // swapping it in, so it never flashes blank
     const still = vid ? posters[slides[at]] && abs(posters[slides[at]]) : lbImg.src !== src && src;
@@ -287,7 +305,7 @@
     closer.hidden = true;
     lbVid.pause();
     // the cover takes the model's place again, straight away, to shrink back
-    frame.classList.remove('model-on');
+    hideModel();
     modelSrc = null;
     // only the cover has the grid spot's shape: anything else just fades
     if (at === 0) lbImg.style.transform = flipFrom(img, lbImg);
@@ -303,7 +321,6 @@
       lbVid.removeAttribute('src'); lbVid.preload = 'none'; lbVid.load();   // stop downloading it
       lbVid.style.width = lbVid.style.height = '';
       img.style.visibility = '';
-      if (mv && customElements.get('model-viewer')) { mv.cameraOrbit = START_ORBIT; mv.jumpCameraToGoal(); }   // facing front next time
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
       from = null;

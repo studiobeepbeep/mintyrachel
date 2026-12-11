@@ -72,8 +72,10 @@
 }
 .pfn-lb-model:focus, .pfn-lb-model:focus-visible { outline: none; }
 .pfn-lb-model::part(default-progress-bar) { display: none; }   /* the viewer's own loading bar */
+/* the model fades in over the cover (model-on); once it's fully in, its
+   background photo takes the cover's place underneath it (model-set) */
 .pfn-lb-frame.model-on .pfn-lb-model { opacity: 1; pointer-events: auto; }
-.pfn-lb-frame.model-on img { opacity: 0; box-shadow: none; }
+.pfn-lb-frame.model-set img { opacity: 0; box-shadow: none; transition: none; }
 .pfn-lb.closing .pfn-lb-model { transition: none; }
 /* its background photo, behind it, exactly where the cover was */
 .pfn-lb-modelbg {
@@ -81,9 +83,8 @@
   background: center / cover no-repeat;
   opacity: 0; pointer-events: none;
 }
-/* it's the same photo as under the cover, so it appears at once (fading it
-   while the cover fades out would let the pink show through for a moment) */
-.pfn-lb-frame.model-on .pfn-lb-modelbg { opacity: 1; }
+/* it's the same photo as under the cover, so it appears at once */
+.pfn-lb-frame.model-set .pfn-lb-modelbg { opacity: 1; }
 /* and closing, the cover is back at once too, before shrinking into the grid */
 .pfn-lb.has-model.closing .pfn-lb-frame img { transition: transform 0.38s cubic-bezier(.2,.8,.2,1); }
 /* its cover is the same pink as the page, so no drop shadow: it'd outline a box */
@@ -159,6 +160,8 @@
   }
   .pfn-lb-stage { height: auto; min-height: auto; }
   .pfn-lb-stage, .pfn-lb-frame { width: 100%; }
+  /* a 3D scan's spot hugs its cover, so the model lands exactly on it */
+  .pfn-lb.has-model .pfn-lb-frame { width: fit-content; max-width: 100%; }
   .pfn-lb-frame img, .pfn-lb-frame video,
   .pfn-lb.many .pfn-lb-frame img, .pfn-lb.many .pfn-lb-frame video { max-height: 66vh; margin: 0 auto; }
   .pfn-lb-info { max-height: none; overflow: visible; }
