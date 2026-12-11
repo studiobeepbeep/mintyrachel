@@ -84,6 +84,18 @@ window.PORTFOLIO_PROJECTS = {
       "images/portfolio/brunson/video.mp4": "images/portfolio/brunson/video.poster.jpg"
     }
   },
+  "tiger": {
+    "cover": "images/portfolio/tiger/cover.jpg",
+    "coverSize": [
+      1500,
+      2000
+    ],
+    "year": "2026",
+    "about": "Qing hua on stoneware, celadon glaze.",
+    "photos": [
+      "images/portfolio/tiger/photos/1.jpg"
+    ]
+  },
   "oil-spill": {
     "cover": "images/portfolio/oil-spill/cover.jpg",
     "coverSize": [
